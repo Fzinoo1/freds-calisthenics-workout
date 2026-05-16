@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#060608"/>
+<title>Mass Protocol — Calisthenics for Size</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #060608;
+    --surface: #0e0e14;
+    --surface2: #14141e;
+    --border: #1e1e2e;
+    --text: #f0eee8;
+    --muted: #6b6b85;
+    --dim: #44445a;
+    --c1: #00e5a0;   /* push */
+    --c2: #ff4f6d;   /* push v2 */
+    --c3: #ffd166;   /* pull v2 */
+    --c4: #b57bee;   /* pull */
+    --c5: #ff9f43;   /* legs */
+    --rest: #38c9c9; /* skill */
+    --accent: var(--c1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body { background: var(--bg); }
+
+  body {
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── AMBIENT GLOW ── */
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: 0;
+    transition: background 1.2s ease;
+  }
+  #orb1 { width: 480px; height: 480px; top: -120px; left: -120px; background: var(--accent); }
+  #orb2 { width: 380px; height: 380px; bottom: -80px; right: -100px; background: var(--c4); }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: env(safe-area-inset-top);
+    margin-bottom: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.18em;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 16px var(--accent);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 4px;
+  }
+
+  .nav-tab {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-tab.active {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 24px 0 32px;
+  }
+
+  .hero-eyebrow {
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.9;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 0.85em;
+    color: var(--muted);
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 520px;
+    margin-bottom: 28px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat {
+    flex: 1;
+  }
+
+  .stat-label {
+    color: var(--dim);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.02em;
+  }
+
+  .stat-val small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-left: 4px;
+  }
+
+  /* ── DAY GRID ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 18px;
+  }
+
+  .section-label-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.24em;
+    color: var(--text);
+  }
+
+  .section-label-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: left;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .day-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--day-color, var(--muted));
+    opacity: 0.7;
+  }
+
+  .day-card:active {
+    transform: scale(0.97);
+  }
+
+  .day-card:hover {
+    border-color: var(--day-color, var(--border));
+    background: var(--surface2);
+  }
+
+  .day-card.locked {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .day-card.locked:active { transform: none; }
+
+  .day-num {
+    color: var(--day-color, var(--muted));
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    margin-bottom: 6px;
+  }
+
+  .day-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .day-meta {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .day-card.completed::after {
+    content: '✓';
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--day-color, var(--accent));
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* ── BONUS WORKOUTS ── */
+  .bonus-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .day-card.bonus {
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(0,229,160,0.04) 100%);
+    border-color: rgba(0,229,160,0.18);
+    padding: 22px 20px;
+  }
+
+  .day-card.bonus::before {
+    height: 100%;
+    width: 3px;
+    background: var(--day-color, var(--c1));
+  }
+
+  .day-card.bonus .day-num {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+  }
+
+  .day-card.bonus .day-title {
+    font-size: 26px;
+  }
+
+  /* ── ROUND DIVIDERS ── */
+  .round-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 4px 4px;
+  }
+
+  .round-divider span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+  }
+
+  .round-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+    opacity: 0.4;
+  }
+
+  .round-divider:first-child {
+    margin-top: 0;
+  }
+
+  /* ── INFO CARDS ── */
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 24px 22px;
+    margin-bottom: 14px;
+  }
+
+  .info-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+
+  .info-text {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .info-text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .info-text + .info-text {
+    margin-top: 10px;
+  }
+
+  .callout {
+    background: linear-gradient(135deg, rgba(0,229,160,0.06) 0%, rgba(181,123,238,0.06) 100%);
+    border: 1px solid rgba(0,229,160,0.18);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-top: 14px;
+  }
+
+  .callout-label {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .callout-text {
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  /* ── WEIGHT TRACKER ── */
+  .tracker {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px;
+    margin-top: 16px;
+  }
+
+  .tracker-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .weight-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    outline: none;
+  }
+
+  .weight-input:focus {
+    border-color: var(--accent);
+  }
+
+  .btn {
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .btn:active { transform: scale(0.96); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .weight-history {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  .weight-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--surface2);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .weight-row .date { color: var(--muted); }
+  .weight-row .delta {
+    font-size: 11px;
+    color: var(--accent);
+    margin-left: 8px;
+  }
+  .weight-row .delta.neg { color: var(--c2); }
+
+  /* ── NUTRITION ── */
+  .meal {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meal:last-child { border-bottom: none; }
+
+  .meal-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .meal-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .meal-kcal {
+    flex-shrink: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--accent);
+    font-size: 18px;
+    letter-spacing: 0.04em;
+  }
+
+  .totals {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .total {
+    flex: 1;
+    text-align: center;
+  }
+
+  .total-label {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .total-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--text);
+  }
+
+  /* ═══════════════════════════════════════════
+     WORKOUT SCREEN
+     ═══════════════════════════════════════════ */
+
+  .workout-screen { display: none; }
+  .workout-screen.active { display: block; }
+
+  .home-screen.hidden { display: none; }
+  .nutrition-screen { display: none; }
+  .nutrition-screen.active { display: block; }
+
+  .back-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 99px;
+    padding: 8px 14px 8px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.2s;
+  }
+  .back-btn:hover { border-color: var(--accent); }
+
+  .workout-header {
+    margin: 14px 0 20px;
+  }
+
+  .workout-tag {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .workout-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 0.95;
+    margin-bottom: 8px;
+  }
+
+  .workout-summary {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* IDLE STATE */
+  .ex-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 24px 0;
+  }
+
+  .ex-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .ex-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .ex-info { flex: 1; }
+
+  .ex-info-name {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .ex-info-sets {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .ex-row.clickable {
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .ex-row.clickable:active { transform: scale(0.98); }
+
+  .ex-row.clickable:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+  }
+
+  .ex-row.done { opacity: 0.45; }
+
+  .ex-row.done .ex-num {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .ex-row.current {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 6px 22px rgba(0,229,160,0.06);
+    background: var(--surface2);
+  }
+
+  .ex-row.current .ex-num {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .progress-track {
+    margin-top: 6px;
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .reset-link {
+    display: block;
+    margin: 14px auto 0;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 8px;
+    letter-spacing: 0.04em;
+  }
+  .reset-link:hover { color: var(--c2); }
+  .reset-link:active { transform: scale(0.96); }
+
+  .in-progress-pill {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--day-color);
+    color: var(--bg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    padding: 3px 7px;
+    border-radius: 4px;
+  }
+
+  .start-btn {
+    width: 100%;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: 99px;
+    padding: 18px 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    margin: 16px 0 0;
+    transition: transform 0.15s, box-shadow 0.3s;
+    box-shadow: 0 0 40px rgba(0,229,160,0.25);
+  }
+
+  .start-btn:active { transform: scale(0.98); }
+
+  /* ACTIVE STATE */
+  .active-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 32px 24px;
+    text-align: center;
+    margin: 16px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .active-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .progress-pill {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .ex-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .ex-target {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  /* TIMER */
+  .timer-ring {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+
+  .timer-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .timer-ring circle {
+    fill: none;
+    stroke-width: 6;
+  }
+
+  .timer-bg {
+    stroke: var(--surface2);
+  }
+
+  .timer-fg {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear, stroke 0.3s;
+  }
+
+  .timer-num {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+  }
+
+  /* REPS */
+  .rep-display {
+    margin: 24px 0;
+  }
+
+  .rep-current {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 84px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .rep-target {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* CONTROLS */
+  .ctrl-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .ctrl-btn {
+    flex: 1;
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: 99px;
+    padding: 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .ctrl-btn:active { transform: scale(0.97); }
+
+  .ctrl-btn.secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .ctrl-btn.primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .form-tip {
+    background: var(--surface2);
+    border-left: 2px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin-top: 20px;
+    text-align: left;
+  }
+
+  .form-tip-label {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .form-tip-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* REST STATE */
+  .active-card.rest::before { background: var(--rest); }
+  .active-card.rest .timer-fg { stroke: var(--rest); }
+  .active-card.rest .ex-name { color: var(--rest); }
+
+  /* DONE STATE */
+  .done-state {
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .done-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+  }
+
+  .done-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+
+  .done-sub {
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    color: var(--dim);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 480px) {
+    .container { padding: 16px 16px 60px; }
+    .hero-title { font-size: 48px; }
+    .workout-name { font-size: 42px; }
+    .ex-name { font-size: 32px; }
+    .rep-current { font-size: 64px; }
+    .timer-num { font-size: 44px; }
+    .timer-ring { width: 170px; height: 170px; }
+    .stat-val { font-size: 22px; }
+    .day-card { padding: 16px 14px; }
+    .day-title { font-size: 19px; }
+    .info-card { padding: 20px 18px; }
+    .active-card { padding: 26px 18px; }
+    .nav-tab { padding: 7px 11px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+  <div class="glow-orb" id="orb1"></div>
+  <div class="glow-orb" id="orb2"></div>
+
+  <div class="container">
+
+    <!-- ─── TOP BAR ─── -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>MASS PROTOCOL</span>
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="home">Train</button>
+        <button class="nav-tab" data-tab="nutrition">Eat</button>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────
+         HOME SCREEN
+         ───────────────────────── -->
+    <div class="home-screen" id="home-screen">
+
+      <div class="hero">
+        <div class="hero-eyebrow">Calisthenics × Hypertrophy</div>
+        <h1 class="hero-title">Build size.<br><em>The bodyweight way.</em></h1>
+        <p class="hero-sub">A 6-day rotation engineered for skinny-to-strong. Each muscle group hits twice a week with 48+ hours recovery — because muscle grows when you rest, not when you train.</p>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-label">Goal</div>
+            <div class="stat-val">62→72<small>kg</small></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Per session</div>
+            <div class="stat-val">~60<small>min</small></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Schedule</div>
+            <div class="stat-val">6+1<small>weekly</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">
+        <span class="section-label-text">WEEKLY SPLIT</span>
+        <span class="section-label-line"></span>
+      </div>
+
+      <div class="day-grid" id="day-grid"></div>
+
+      <div class="section-label">
+        <span class="section-label-text">EXTRAS · ANYTIME</span>
+        <span class="section-label-line"></span>
+      </div>
+
+      <div class="bonus-grid" id="bonus-grid"></div>
+
+      <div class="section-label">
+        <span class="section-label-text">WEIGHT TRACKER</span>
+        <span class="section-label-line"></span>
+      </div>
+
+      <div class="tracker">
+        <div class="info-text">Aim for <strong>+0.2 to +0.4 kg per week</strong>. Weigh yourself once a week, same day, morning, after the loo, before food.</div>
+        <div class="tracker-row">
+          <input type="number" step="0.1" class="weight-input" id="weight-input" placeholder="e.g. 62.4" />
+          <button class="btn" id="log-weight">Log</button>
+        </div>
+        <div class="weight-history" id="weight-history"></div>
+      </div>
+
+      <div class="section-label">
+        <span class="section-label-text">THE RULES</span>
+        <span class="section-label-line"></span>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Eat the surplus</div>
+        <div class="info-text">Diet is <strong>70% of weight gain</strong>. Train perfectly and eat at maintenance — you stay 62kg. Your maintenance is around <strong>2,400–2,500 kcal</strong>; aim for <strong>2,800–3,000 kcal/day</strong> with <strong>120-140g protein</strong>.</div>
+        <div class="callout">
+          <div class="callout-label">Hard rule</div>
+          <div class="callout-text">Eat even when you're not hungry. Appetite is the bottleneck — drink calories (milk, smoothies) and never skip meals on training days.</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Equipment</div>
+        <div class="info-text"><strong>A sturdy backpack</strong> — fill it with books (8-15kg). This is your weight for rows and curls. Free.</div>
+        <div class="info-text"><strong>A solid dining table or desk</strong> — for inverted rows. Test it holds your weight first.</div>
+        <div class="info-text"><strong>Two sturdy chairs</strong> — for dips and split squats.</div>
+        <div class="info-text"><strong>Optional · doorway pull-up bar</strong> — Argos or Decathlon Brent Cross, £15. Once you've got the basics down, this unlocks proper back development.</div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Progression</div>
+        <div class="info-text"><strong>Weeks 1-4</strong> — Master form, hit every rep target, no shortcuts.</div>
+        <div class="info-text"><strong>Weeks 5-8</strong> — Add a set per exercise, push closer to failure.</div>
+        <div class="info-text"><strong>Weeks 9-12</strong> — Move to harder progressions (archer push-ups, weighted pull-ups with backpack).</div>
+      </div>
+
+    </div>
+
+    <!-- ─────────────────────────
+         WORKOUT SCREEN
+         ───────────────────────── -->
+    <div class="workout-screen" id="workout-screen">
+      <button class="back-btn" id="back-btn">← Back</button>
+      <div id="workout-content"></div>
+    </div>
+
+    <!-- ─────────────────────────
+         NUTRITION SCREEN
+         ───────────────────────── -->
+    <div class="nutrition-screen" id="nutrition-screen">
+      <div class="hero">
+        <div class="hero-eyebrow">The 70%</div>
+        <h1 class="hero-title">Eat <em>your way.</em></h1>
+        <p class="hero-sub">Built around what's actually on your plate — Mum's cooking, Indomie nights, Costco runs, plantain with every rice. Hit ~2,900 kcal and ~135g protein. Breakfast is now part of it.</p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">The Morning Move</div>
+        <div class="info-text">You're getting into the habit — good. The rule: <strong>don't leave the house at 0 kcal</strong>. Even 500 kcal at 9am beats nothing till lunch. Pick what you actually fancy each morning.</div>
+
+        <div class="callout">
+          <div class="callout-label">Easy Starter · 660 kcal · 12g protein</div>
+          <div class="callout-text">2 slices toast + 2 tbsp Biscoff spread + 1 banana + Muller Crunch Corner (chocolate balls). Quick, sweet, no real prep.</div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-label">Eggs, Beans &amp; Toast · 620 kcal · 25g protein</div>
+          <div class="callout-text">2 eggs (fried or scrambled in butter) + 2 slices buttered toast + half tin Heinz beans. The protein winner of the lot.</div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-label">Sunday Hero · ~1,070 kcal · 40g protein</div>
+          <div class="callout-text">Full English: 2 sausages, 2 bacon, 2 eggs, beans, 2 toast, grilled tomato. Save it for weekends — single biggest meal of the week.</div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-label">Rushed Days · Mass Shake · 700 kcal · 40g protein</div>
+          <div class="callout-text">1 scoop vanilla whey + 350ml whole milk + 1 banana + 2 tbsp peanut butter + 30g oats. For when there's no time. Drink within 10 min of waking.</div>
+        </div>
+
+        <div class="info-text" style="margin-top: 14px;"><strong>Pro move:</strong> Shake + light breakfast on training days. ~1,100 kcal in by 10am — your surplus is basically locked in before lunch.</div>
+        <div class="info-text"><strong>What to keep stocked:</strong> Lotus Biscoff spread, Heinz beans, eggs, white bread, Muller Crunch Corner pots, MyProtein Impact Whey 2.5kg (~£30 online), shaker bottle.</div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Day A · Indomie Dinner · 2,960 kcal</div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">9am · Breakfast</div>
+            <div class="meal-desc">Biscoff toast (2 slices) + banana + Muller Crunch Corner</div>
+          </div>
+          <div class="meal-kcal">660</div>
+        </div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">1pm · Lunch</div>
+            <div class="meal-desc">Jollof rice + 3 slices fried plantain + 1 piece chicken</div>
+          </div>
+          <div class="meal-kcal">1,050</div>
+        </div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">4pm · Snack</div>
+            <div class="meal-desc">Handful of cashews + glass of whole milk</div>
+          </div>
+          <div class="meal-kcal">350</div>
+        </div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">7pm · Dinner</div>
+            <div class="meal-desc">2 Indomie + 2 fried eggs + chicken (your usual)</div>
+          </div>
+          <div class="meal-kcal">900</div>
+        </div>
+
+        <div class="totals">
+          <div class="total">
+            <div class="total-label">kcal</div>
+            <div class="total-val">2,960</div>
+          </div>
+          <div class="total">
+            <div class="total-label">Protein</div>
+            <div class="total-val">~135g</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Day B · Sunday Hero · 3,070 kcal</div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">10am · Full English</div>
+            <div class="meal-desc">2 sausages, 2 bacon, 2 eggs, beans, 2 toast, grilled tomato</div>
+          </div>
+          <div class="meal-kcal">1,070</div>
+        </div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">2pm · Lunch</div>
+            <div class="meal-desc">Pounded yam (or eba) + ewedu + chicken stew, 2 pieces chicken</div>
+          </div>
+          <div class="meal-kcal">950</div>
+        </div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">5pm · Snack</div>
+            <div class="meal-desc">Fruit salad + double cream</div>
+          </div>
+          <div class="meal-kcal">350</div>
+        </div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">8pm · Dinner</div>
+            <div class="meal-desc">Sunday roast / cottage / shepherd's pie — full plate, broccoli or parsnips</div>
+          </div>
+          <div class="meal-kcal">700</div>
+        </div>
+
+        <div class="totals">
+          <div class="total">
+            <div class="total-label">kcal</div>
+            <div class="total-val">3,070</div>
+          </div>
+          <div class="total">
+            <div class="total-label">Protein</div>
+            <div class="total-val">~155g</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Day C · Costco Run · 2,920 kcal</div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">9am · Breakfast</div>
+            <div class="meal-desc">2 eggs + 2 buttered toast + half tin Heinz beans</div>
+          </div>
+          <div class="meal-kcal">620</div>
+        </div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">1pm · Lunch</div>
+            <div class="meal-desc">Fried rice + 3 slices plantain + chicken (Mum's, leftover, whatever)</div>
+          </div>
+          <div class="meal-kcal">1,050</div>
+        </div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">4pm · Snack</div>
+            <div class="meal-desc">Muller Crunch Corner + handful of mixed nuts</div>
+          </div>
+          <div class="meal-kcal">350</div>
+        </div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">7pm · Dinner</div>
+            <div class="meal-desc">Costco chicken tenders + chips, ketchup or mayo</div>
+          </div>
+          <div class="meal-kcal">700</div>
+        </div>
+
+        <div class="meal">
+          <div>
+            <div class="meal-name">10pm · Pre-bed</div>
+            <div class="meal-desc">Quick shake — whey + 150ml whole milk</div>
+          </div>
+          <div class="meal-kcal">200</div>
+        </div>
+
+        <div class="totals">
+          <div class="total">
+            <div class="total-label">kcal</div>
+            <div class="total-val">2,920</div>
+          </div>
+          <div class="total">
+            <div class="total-label">Protein</div>
+            <div class="total-val">~145g</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Snack Stack · Pick 2-3 daily</div>
+        <div class="info-text">→ <strong>Muller Crunch Corner</strong> — 190 kcal, 5g protein. The chocolate balls one. Easy win.</div>
+        <div class="info-text">→ <strong>Biscoff toast</strong> — 400 kcal. Two slices, two tablespoons spread. Done in 60 seconds.</div>
+        <div class="info-text">→ <strong>Banana + 2 tbsp peanut butter</strong> — 300 kcal. Spoonable.</div>
+        <div class="info-text">→ <strong>2 boiled eggs + slice of toast</strong> — 250 kcal, 14g protein.</div>
+        <div class="info-text">→ <strong>Fruit salad + double cream</strong> — 350 kcal. Sneaks calories in cleanly.</div>
+        <div class="info-text">→ <strong>Handful of cashews or peanuts</strong> — 200 kcal per 30g.</div>
+        <div class="info-text">→ <strong>Cold leftover chicken</strong> — 200 kcal, 25g protein per 100g.</div>
+        <div class="info-text">→ <strong>Glass of whole milk</strong> — 165 kcal, 8g protein. Pair with anything.</div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Calorie Hacks · Naija Edition</div>
+        <div class="info-text">→ <strong>Drink whole milk between meals.</strong> 250ml = 165 kcal, 8g protein. Free upgrade.</div>
+        <div class="info-text">→ <strong>Ask Mum for an extra ladle of stew.</strong> The oil is where the calories live.</div>
+        <div class="info-text">→ <strong>Two pieces of chicken instead of one.</strong> +200 kcal, +25g protein per piece.</div>
+        <div class="info-text">→ <strong>Add an extra slice of plantain or two.</strong> You're already having it — just add more. +100 kcal per slice.</div>
+        <div class="info-text">→ <strong>Drizzle olive oil on rice after serving.</strong> 1 tbsp = 120 kcal.</div>
+        <div class="info-text">→ <strong>Biscoff toast as a snack</strong> — same energy as breakfast, works any time. +400 kcal.</div>
+        <div class="info-text">→ <strong>Can't eat more? Drink more.</strong> A second shake is faster than another meal.</div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Veggies · Just Enough</div>
+        <div class="info-text">You don't need to love them — you just need <strong>some, most days</strong>, for the micronutrients. Stick to what you actually eat:</div>
+        <div class="info-text">→ <strong>Broccoli</strong> with dinner — 5 min steamed, butter on top.</div>
+        <div class="info-text">→ <strong>Roasted carrots and parsnips</strong> — load Sunday roast plates with these.</div>
+        <div class="info-text">→ <strong>Cauliflower cheese</strong> — calorie-dense and gets veg in. Win-win.</div>
+        <div class="info-text">→ <strong>Sweetcorn</strong> as a side. Tinned is fine.</div>
+        <div class="info-text">→ <strong>Fruit salad</strong> covers the rest. Daily if you can.</div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Adjustment Rules</div>
+        <div class="info-text"><strong>Scale not moving after 2 weeks</strong> → add a second shake or extra plantain. ~300 kcal/day.</div>
+        <div class="info-text"><strong>Gaining faster than +0.5kg/week</strong> → drop one snack. You're adding fat.</div>
+        <div class="info-text"><strong>Sweet spot</strong> → +0.3 kg/week. Hungry, training hard, sleeping 7-8 hours.</div>
+      </div>
+
+
+    </div>
+
+    <div class="footer">BUILT FOR FRED · MASS PROTOCOL V1</div>
+  </div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// PROGRAMME DATA
+// ═══════════════════════════════════════════════════════════
+
+const days = [
+  {
+    id: 1,
+    name: 'Push',
+    subtitle: 'Chest · Shoulders · Triceps',
+    color: '#00e5a0',
+    summary: '5 exercises · ~55 min',
+    exercises: [
+      { name: 'Push-ups', sets: 4, type: 'reps', target: 'Max reps', tip: 'Body in a straight line, elbows at ~45° from torso. Stop one rep before form breaks, not at burnout.', muscles: 'Chest, triceps, shoulders' },
+      { name: 'Pike Push-ups', sets: 3, type: 'reps', target: '8-12 reps', tip: 'Hips high like a downward dog. Lower your head to the floor between your hands.', muscles: 'Shoulders, upper chest' },
+      { name: 'Chair Dips', sets: 3, type: 'reps', target: '8-12 reps', tip: 'Use two sturdy chairs or the edge of a bed. Keep elbows tucked back, not flared out.', muscles: 'Triceps, lower chest' },
+      { name: 'Diamond Push-ups', sets: 3, type: 'reps', target: 'Max reps', tip: 'Hands form a diamond shape under your chest. Elbows hug your sides on the way down.', muscles: 'Triceps, inner chest' },
+      { name: 'Plank', sets: 3, type: 'time', target: 60, tip: 'Squeeze glutes, brace core, neutral neck. Quality holds beat sloppy long ones.', muscles: 'Full core' }
+    ]
+  },
+  {
+    id: 2,
+    name: 'Pull',
+    subtitle: 'Back · Biceps',
+    color: '#b57bee',
+    summary: '5 exercises · ~55 min',
+    exercises: [
+      { name: 'Inverted Table Rows', sets: 4, type: 'reps', target: 'Max reps', tip: 'Lie under a sturdy dining table, grip the edge, pull your chest up to it. The lower you sit, the harder it gets. Body stays in a straight line.', muscles: 'Mid-back, rear delts, biceps' },
+      { name: 'Towel Door Rows', sets: 4, type: 'reps', target: '12 reps', tip: 'Loop a thick towel around BOTH door handles (open the door, towel through). Stand close, lean back, pull yourself in. Squeeze shoulder blades.', muscles: 'Lats, mid-back' },
+      { name: 'Bent-Over Backpack Rows', sets: 4, type: 'reps', target: '12 reps', tip: 'Load a backpack with books (8-12kg), hinge at hips, flat back. Pull bag to your hip, slow on the way down.', muscles: 'Lats, mid-back' },
+      { name: 'Single-Arm Backpack Rows', sets: 3, type: 'reps', target: '10 each arm', tip: 'One hand on a chair for support, row the backpack with the other hand. Pull elbow up and back, not out wide.', muscles: 'Lats, biceps' },
+      { name: 'Hollow Body Hold', sets: 3, type: 'time', target: 30, tip: 'Lower back glued to the floor, arms and legs extended, head up. The harder it is, the better it works.', muscles: 'Anterior core' }
+    ]
+  },
+  {
+    id: 3,
+    name: 'Legs + Core',
+    subtitle: 'Quads · Glutes · Calves',
+    color: '#ff9f43',
+    summary: '6 exercises · ~55 min',
+    exercises: [
+      { name: 'Bodyweight Squats', sets: 4, type: 'reps', target: '20 reps', tip: 'Feet shoulder-width, sit back into your heels, knees track over toes. Go below parallel.', muscles: 'Quads, glutes' },
+      { name: 'Bulgarian Split Squats', sets: 3, type: 'reps', target: '10 each leg', tip: 'Back foot elevated on a chair, front knee tracks over your toes. Drive through the front heel.', muscles: 'Quads, glutes' },
+      { name: 'Walking Lunges', sets: 3, type: 'reps', target: '12 each leg', tip: 'Long stride, back knee almost kisses the floor, push off the front foot to step through.', muscles: 'Quads, glutes' },
+      { name: 'Glute Bridges', sets: 3, type: 'reps', target: '15 reps', tip: 'Squeeze glutes hard at the top, hold for 1 second. Don\'t arch your lower back.', muscles: 'Glutes, hamstrings' },
+      { name: 'Calf Raises', sets: 3, type: 'reps', target: '25 reps', tip: 'Stand on the edge of a step, drop heels below the step, push up high onto the ball of your foot.', muscles: 'Calves' },
+      { name: 'Lying Leg Raises', sets: 3, type: 'reps', target: '12 reps', tip: 'Lower back pressed into the floor. Lower legs slowly — don\'t let them slam down.', muscles: 'Lower abs, hip flexors' }
+    ]
+  },
+  {
+    id: 4,
+    name: 'Push V2',
+    subtitle: 'Heavier Variations',
+    color: '#ff4f6d',
+    summary: '5 exercises · ~55 min',
+    exercises: [
+      { name: 'Decline Push-ups', sets: 4, type: 'reps', target: 'Max reps', tip: 'Feet elevated on a chair or bed. Targets upper chest harder than regular push-ups.', muscles: 'Upper chest, shoulders' },
+      { name: 'Archer Push-ups', sets: 3, type: 'reps', target: '6 each side', tip: 'Wide hand stance. Lower toward one hand while the other arm stays straight, switch sides each rep.', muscles: 'Chest, triceps' },
+      { name: 'Pseudo Planche Push-ups', sets: 3, type: 'reps', target: '8 reps', tip: 'Hands at hip level instead of chest, fingers facing back. Lean forward as you press up.', muscles: 'Shoulders, chest' },
+      { name: 'Tricep Dips', sets: 3, type: 'reps', target: 'Max reps', tip: 'Two chairs facing each other, lower until upper arms are parallel to the floor. Lock out hard at the top.', muscles: 'Triceps' },
+      { name: 'Side Plank', sets: 3, type: 'time', target: 30, tip: '30s each side. Stack feet, hips up, body in a line — don\'t let hips sag.', muscles: 'Obliques' }
+    ]
+  },
+  {
+    id: 5,
+    name: 'Pull V2',
+    subtitle: 'Strength Variations',
+    color: '#ffd166',
+    summary: '5 exercises · ~55 min',
+    exercises: [
+      { name: 'Wide-grip Table Rows', sets: 4, type: 'reps', target: 'Max reps', tip: 'Hands wider than shoulders on the table edge. Pull elbows out wide — bigger hit on rear delts and upper back.', muscles: 'Upper back, rear delts' },
+      { name: 'Heavy Backpack Rows', sets: 4, type: 'reps', target: '10 reps', tip: 'Load the backpack heavier than Day 2 (12-15kg if you can). Bent over, flat back, slow controlled pulls.', muscles: 'Lats, mid-back' },
+      { name: 'Backpack Bicep Curls', sets: 3, type: 'reps', target: '12 reps', tip: 'Hold the backpack by the straps, palms up. Slow on the way down — that\'s where growth happens.', muscles: 'Biceps' },
+      { name: 'Reverse Snow Angels', sets: 3, type: 'reps', target: '15 reps', tip: 'Lie face down, arms by your sides palms up. Lift arms and sweep them up over your head and back. Squeeze shoulder blades.', muscles: 'Upper back, rear delts' },
+      { name: 'Superman Holds', sets: 3, type: 'time', target: 30, tip: 'Lie face down, lift arms and legs, hold. Squeeze your lower back and glutes the whole time.', muscles: 'Lower back, glutes' }
+    ]
+  },
+  {
+    id: 6,
+    name: 'Cardio + Skill',
+    subtitle: 'Active Recovery',
+    color: '#38c9c9',
+    summary: '6 exercises · ~50 min',
+    exercises: [
+      { name: 'Jumping Jacks', sets: 4, type: 'time', target: 60, tip: 'Steady pace, full range of motion. Hands clap above your head, feet wider than shoulders.', muscles: 'Cardiovascular' },
+      { name: 'Mountain Climbers', sets: 4, type: 'time', target: 30, tip: 'Push-up position, drive knees to chest one at a time, fast. Hips stay low — don\'t bounce up.', muscles: 'Core, cardiovascular' },
+      { name: 'Burpees', sets: 4, type: 'reps', target: '10 reps', tip: 'Squat down, kick feet back to plank, push-up, jump feet in, explode up. Pace yourself, don\'t sprint.', muscles: 'Full body, cardiovascular' },
+      { name: 'Wall Handstand Hold', sets: 3, type: 'time', target: 30, tip: 'Kick up against a wall, body straight, look between your hands. Builds shoulder size and core control.', muscles: 'Shoulders, core' },
+      { name: 'L-Sit Progression', sets: 3, type: 'reps', target: 'Max hold', tip: 'On the floor, hands flat by your hips, lift legs (tucked first, then straight). Hold as long as you can each set.', muscles: 'Core, triceps' },
+      { name: 'Deep Squat Hold', sets: 3, type: 'time', target: 60, tip: 'Heels flat on the floor, sit at the bottom of a squat, push knees out gently with elbows. Hip mobility gold.', muscles: 'Hips, ankles' }
+    ]
+  },
+  {
+    id: 7,
+    name: 'Rest Day',
+    subtitle: 'Eat. Sleep. Recover.',
+    color: '#44445a',
+    summary: 'Full rest',
+    exercises: []
+  },
+  {
+    id: 8,
+    type: 'bonus',
+    name: 'Ab Blast',
+    subtitle: '15-min Core Circuit',
+    color: '#00e5a0',
+    summary: '6 exercises × 2 rounds + finisher',
+    restTime: 30,
+    exercises: [
+      // ROUND 1
+      { round: 1, name: 'Plank', sets: 1, type: 'time', target: 40, tip: 'Keep hips level — don\'t let them sag or rise. Squeeze everything.', muscles: 'Deep core' },
+      { round: 1, name: 'Bicycle Crunches', sets: 1, type: 'reps', target: '20 reps', tip: 'Slow and controlled — feel the twist, don\'t rush. Elbow to opposite knee.', muscles: 'Upper abs, obliques' },
+      { round: 1, name: 'Leg Raises', sets: 1, type: 'reps', target: '12 reps', tip: 'Lower legs slowly — the descent is where it works. Don\'t let feet touch the floor.', muscles: 'Lower belly' },
+      { round: 1, name: 'Russian Twists', sets: 1, type: 'reps', target: '20 reps', tip: 'Lean back 45° and keep feet off the floor for more burn. Touch each hip.', muscles: 'Obliques' },
+      { round: 1, name: 'Flutter Kicks', sets: 1, type: 'time', target: 30, tip: 'Lower back pressed flat to the floor — don\'t arch. Small fast kicks.', muscles: 'Lower abs, hip flexors' },
+      { round: 1, name: 'Side-to-Side In & Outs', sets: 1, type: 'reps', target: '20 reps', tip: 'Seated, lean back 45°. Knees in, then push out, rocking hip to hip each rep.', muscles: 'Obliques, lower abs' },
+      // ROUND 2
+      { round: 2, name: 'Plank', sets: 1, type: 'time', target: 40, tip: 'Same form — match round 1 hold time. Push through the burn.', muscles: 'Deep core' },
+      { round: 2, name: 'Bicycle Crunches', sets: 1, type: 'reps', target: '20 reps', tip: 'Last 5 reps should burn — that\'s the point.', muscles: 'Upper abs, obliques' },
+      { round: 2, name: 'Leg Raises', sets: 1, type: 'reps', target: '12 reps', tip: 'Slow on the way down. Don\'t swing your legs.', muscles: 'Lower belly' },
+      { round: 2, name: 'Russian Twists', sets: 1, type: 'reps', target: '20 reps', tip: 'Full rotation each rep. Touch the floor on both sides.', muscles: 'Obliques' },
+      { round: 2, name: 'Flutter Kicks', sets: 1, type: 'time', target: 30, tip: 'Steady pace — keep them moving even as it burns.', muscles: 'Lower abs, hip flexors' },
+      { round: 2, name: 'Side-to-Side In & Outs', sets: 1, type: 'reps', target: '20 reps', tip: 'Last circuit exercise before the finisher. Push through.', muscles: 'Obliques, lower abs' },
+      // FINISHER
+      { round: 'finisher', name: 'Sit-Ups', sets: 1, type: 'reps', target: '15 reps', tip: 'Slow and controlled. Last exercise — make every rep count. Hands behind head or crossed on chest.', muscles: 'Full core' }
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+
+let state = {
+  currentDay: null,
+  exIndex: 0,
+  setIndex: 0,
+  phase: 'idle', // idle | exercise | rest | done
+  reps: 0,
+  timerInterval: null,
+  timerRemaining: 0,
+  restDuration: 90
+};
+
+// ═══════════════════════════════════════════════════════════
+// PROGRESS PERSISTENCE
+// ═══════════════════════════════════════════════════════════
+
+function saveProgress() {
+  if (!state.currentDay) return;
+  const all = JSON.parse(localStorage.getItem('mass-progress') || '{}');
+  all[state.currentDay.id] = {
+    exIndex: state.exIndex,
+    setIndex: state.setIndex,
+    savedAt: Date.now()
+  };
+  localStorage.setItem('mass-progress', JSON.stringify(all));
+}
+
+function loadProgress(dayId) {
+  const all = JSON.parse(localStorage.getItem('mass-progress') || '{}');
+  return all[dayId] || null;
+}
+
+function clearProgress(dayId) {
+  const all = JSON.parse(localStorage.getItem('mass-progress') || '{}');
+  delete all[dayId || (state.currentDay && state.currentDay.id)];
+  localStorage.setItem('mass-progress', JSON.stringify(all));
+}
+
+function getAllProgress() {
+  return JSON.parse(localStorage.getItem('mass-progress') || '{}');
+}
+
+// ═══════════════════════════════════════════════════════════
+// HOME RENDERING
+// ═══════════════════════════════════════════════════════════
+
+function renderDayGrid() {
+  const grid = document.getElementById('day-grid');
+  const bonusGrid = document.getElementById('bonus-grid');
+  const completed = JSON.parse(localStorage.getItem('mass-completed') || '{}');
+  const today = new Date().toISOString().slice(0, 10);
+  const todayCompleted = completed[today] || [];
+  const allProgress = getAllProgress();
+
+  const renderCard = (d) => {
+    const isCompletedToday = todayCompleted.includes(d.id);
+    const prog = allProgress[d.id];
+    const inProgress = prog && (prog.exIndex > 0 || prog.setIndex > 0);
+    return `
+      <button class="day-card ${isCompletedToday ? 'completed' : ''} ${d.id === 7 ? 'locked' : ''} ${d.type === 'bonus' ? 'bonus' : ''}"
+              data-day="${d.id}"
+              style="--day-color: ${d.color}">
+        ${inProgress && !isCompletedToday ? '<div class="in-progress-pill">IN PROGRESS</div>' : ''}
+        <div class="day-num">${d.type === 'bonus' ? 'BONUS' : 'DAY ' + d.id}</div>
+        <div class="day-title">${d.name}</div>
+        <div class="day-meta">${d.summary}</div>
+      </button>
+    `;
+  };
+
+  grid.innerHTML = days.filter(d => d.type !== 'bonus').map(renderCard).join('');
+  if (bonusGrid) {
+    bonusGrid.innerHTML = days.filter(d => d.type === 'bonus').map(renderCard).join('');
+  }
+
+  document.querySelectorAll('.day-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dayId = parseInt(btn.dataset.day);
+      if (dayId === 7) return;
+      openDay(dayId);
+    });
+  });
+}
+
+function renderWeightHistory() {
+  const log = JSON.parse(localStorage.getItem('mass-weight') || '[]');
+  const list = document.getElementById('weight-history');
+  if (!log.length) {
+    list.innerHTML = '<div class="weight-row" style="color: var(--muted); justify-content: center;">No entries yet</div>';
+    return;
+  }
+  list.innerHTML = log.slice().reverse().map((entry, i, arr) => {
+    const prev = arr[i + 1];
+    let delta = '';
+    if (prev) {
+      const d = (entry.weight - prev.weight).toFixed(1);
+      const cls = d < 0 ? 'neg' : '';
+      delta = `<span class="delta ${cls}">${d > 0 ? '+' : ''}${d}kg</span>`;
+    }
+    const date = new Date(entry.date);
+    const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    return `<div class="weight-row"><span><span class="date">${dateStr}</span>${delta}</span><strong>${entry.weight}kg</strong></div>`;
+  }).join('');
+}
+
+document.getElementById('log-weight').addEventListener('click', () => {
+  const input = document.getElementById('weight-input');
+  const w = parseFloat(input.value);
+  if (!w || w < 30 || w > 200) return;
+  const log = JSON.parse(localStorage.getItem('mass-weight') || '[]');
+  log.push({ date: new Date().toISOString(), weight: w });
+  localStorage.setItem('mass-weight', JSON.stringify(log));
+  input.value = '';
+  renderWeightHistory();
+});
+
+// ═══════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════
+
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.tab;
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    document.getElementById('home-screen').classList.toggle('hidden', target !== 'home');
+    document.getElementById('nutrition-screen').classList.toggle('active', target === 'nutrition');
+    document.getElementById('workout-screen').classList.remove('active');
+  });
+});
+
+document.getElementById('back-btn').addEventListener('click', () => {
+  closeWorkout();
+});
+
+// ═══════════════════════════════════════════════════════════
+// WORKOUT FLOW
+// ═══════════════════════════════════════════════════════════
+
+function openDay(dayId) {
+  state.currentDay = days.find(d => d.id === dayId);
+
+  // Load any saved progress for this day
+  const saved = loadProgress(dayId);
+  if (saved && saved.exIndex < state.currentDay.exercises.length) {
+    state.exIndex = saved.exIndex;
+    state.setIndex = saved.setIndex;
+  } else {
+    state.exIndex = 0;
+    state.setIndex = 0;
+    if (saved) clearProgress(dayId); // stale data
+  }
+  state.phase = 'idle';
+
+  // Set accent
+  document.documentElement.style.setProperty('--accent', state.currentDay.color);
+  document.getElementById('orb1').style.background = state.currentDay.color;
+
+  document.getElementById('home-screen').classList.add('hidden');
+  document.getElementById('nutrition-screen').classList.remove('active');
+  document.getElementById('workout-screen').classList.add('active');
+  window.scrollTo(0, 0);
+
+  renderWorkoutIdle();
+}
+
+function closeWorkout() {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  document.documentElement.style.setProperty('--accent', '#00e5a0');
+  document.getElementById('orb1').style.background = '#00e5a0';
+
+  document.getElementById('workout-screen').classList.remove('active');
+  document.getElementById('home-screen').classList.remove('hidden');
+  window.scrollTo(0, 0);
+  renderDayGrid();
+}
+
+function renderWorkoutIdle() {
+  const d = state.currentDay;
+  const hasProgress = state.exIndex > 0 || state.setIndex > 0;
+  const totalSets = d.exercises.reduce((sum, e) => sum + e.sets, 0);
+
+  // Sets completed so far (for top progress meter)
+  let setsCompletedTotal = 0;
+  for (let i = 0; i < state.exIndex; i++) setsCompletedTotal += d.exercises[i].sets;
+  setsCompletedTotal += state.setIndex;
+
+  const exerciseRows = d.exercises.map((e, i) => {
+    const setsDone = i < state.exIndex ? e.sets : (i === state.exIndex ? state.setIndex : 0);
+    const allDone = setsDone >= e.sets;
+    const isCurrent = i === state.exIndex && hasProgress && !allDone;
+    const stateClass = allDone ? 'done' : (isCurrent ? 'current' : '');
+    const numContent = allDone ? '✓' : (i + 1);
+    const fillPct = (setsDone / e.sets) * 100;
+
+    // Round divider for circuits
+    let divider = '';
+    if (d.type === 'bonus' && e.round) {
+      const prev = i > 0 ? d.exercises[i - 1] : null;
+      if (!prev || prev.round !== e.round) {
+        const label = e.round === 'finisher' ? 'FINISHER' : `ROUND ${e.round}`;
+        divider = `<div class="round-divider"><span>${label}</span></div>`;
+      }
+    }
+
+    return `
+      ${divider}
+      <button class="ex-row clickable ${stateClass}" data-ex="${i}">
+        <div class="ex-num">${numContent}</div>
+        <div class="ex-info">
+          <div class="ex-info-name">${e.name}</div>
+          <div class="ex-info-sets">${setsDone}/${e.sets} sets · ${formatTarget(e)}</div>
+          ${setsDone > 0 && !allDone ? `<div class="progress-track"><div class="progress-fill" style="width: ${fillPct}%"></div></div>` : ''}
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  const buttonLabel = hasProgress ? 'RESUME SESSION' : 'START SESSION';
+  const subtitle = hasProgress
+    ? `${setsCompletedTotal}/${totalSets} sets done · resume on ${d.exercises[state.exIndex].name}`
+    : `${d.summary} · ${totalSets} total sets`;
+
+  const html = `
+    <div class="workout-header">
+      <div class="workout-tag">DAY ${d.id} · ${d.subtitle}</div>
+      <h1 class="workout-name">${d.name}</h1>
+      <div class="workout-summary">${subtitle}</div>
+    </div>
+    <div class="ex-list">${exerciseRows}</div>
+    <button class="start-btn" id="begin-btn">${buttonLabel}</button>
+    ${hasProgress ? '<button class="reset-link" id="reset-btn">↻ Reset day · start fresh</button>' : ''}
+    <div style="text-align: center; color: var(--dim); font-size: 11px; letter-spacing: 0.12em; margin-top: 14px;">TAP ANY EXERCISE TO JUMP IN</div>
+  `;
+  document.getElementById('workout-content').innerHTML = html;
+
+  document.getElementById('begin-btn').addEventListener('click', startWorkout);
+
+  if (hasProgress) {
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      if (!confirm('Clear all progress for this day and start fresh?')) return;
+      state.exIndex = 0;
+      state.setIndex = 0;
+      clearProgress(d.id);
+      renderWorkoutIdle();
+    });
+  }
+
+  // Tap any exercise to jump in at set 1 of that exercise
+  document.querySelectorAll('.ex-row.clickable').forEach(row => {
+    row.addEventListener('click', () => {
+      const idx = parseInt(row.dataset.ex);
+      state.exIndex = idx;
+      state.setIndex = 0;
+      saveProgress();
+      startWorkout();
+    });
+  });
+}
+
+function formatTarget(ex) {
+  if (ex.type === 'time') {
+    return ex.target >= 60 ? `${Math.floor(ex.target / 60)} min` : `${ex.target}s`;
+  }
+  return ex.target;
+}
+
+function startWorkout() {
+  state.phase = 'exercise';
+  renderActive();
+}
+
+function renderActive() {
+  const ex = state.currentDay.exercises[state.exIndex];
+  const totalSets = state.currentDay.exercises.reduce((s, e) => s + e.sets, 0);
+  let setsBefore = 0;
+  for (let i = 0; i < state.exIndex; i++) setsBefore += state.currentDay.exercises[i].sets;
+  const overallSet = setsBefore + state.setIndex + 1;
+
+  let bodyHTML = '';
+
+  if (ex.type === 'time') {
+    bodyHTML = `
+      <div class="timer-ring">
+        <svg viewBox="0 0 200 200">
+          <circle class="timer-bg" cx="100" cy="100" r="92"></circle>
+          <circle class="timer-fg" cx="100" cy="100" r="92"
+                  stroke-dasharray="578"
+                  stroke-dashoffset="0"
+                  id="timer-circle"></circle>
+        </svg>
+        <div class="timer-num" id="timer-num">${formatSeconds(ex.target)}</div>
+      </div>
+    `;
+  } else {
+    // Parse target like "20 reps" / "Max reps" / "10 each leg" into number + label
+    const m = String(ex.target).match(/^(\S+)\s+(.+)$/);
+    const repNum = (m ? m[1] : String(ex.target)).toUpperCase();
+    const repLabel = m ? m[2] : '';
+    bodyHTML = `
+      <div class="rep-display">
+        <div class="rep-current">${repNum}</div>
+        <div class="rep-target">${repLabel}</div>
+      </div>
+    `;
+  }
+
+  document.getElementById('workout-content').innerHTML = `
+    <div class="active-card">
+      <div class="progress-pill">${ex.round ? (ex.round === 'finisher' ? 'FINISHER' : 'ROUND ' + ex.round) + ' · ' : ''}SET ${overallSet}/${totalSets} · EX ${state.exIndex + 1}/${state.currentDay.exercises.length}</div>
+      <div class="ex-name">${ex.name}</div>
+      <div class="ex-target">Set ${state.setIndex + 1} of ${ex.sets} · ${formatTarget(ex)}</div>
+      ${bodyHTML}
+      <div class="ctrl-row">
+        ${ex.type === 'time'
+          ? `<button class="ctrl-btn primary" id="start-timer">START</button>
+             <button class="ctrl-btn secondary" id="skip-set">SKIP</button>`
+          : `<button class="ctrl-btn primary" id="set-done">FINISHED</button>`
+        }
+      </div>
+      <div class="form-tip">
+        <div class="form-tip-label">FORM · ${ex.muscles}</div>
+        <div class="form-tip-text">${ex.tip}</div>
+      </div>
+    </div>
+  `;
+
+  if (ex.type === 'time') {
+    document.getElementById('start-timer').addEventListener('click', () => startTimer(ex.target, () => completeSet()));
+    document.getElementById('skip-set').addEventListener('click', completeSet);
+  } else {
+    document.getElementById('set-done').addEventListener('click', completeSet);
+  }
+}
+
+function completeSet() {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  const ex = state.currentDay.exercises[state.exIndex];
+  state.setIndex++;
+
+  // Check if exercise/workout is done
+  const isLastSetOfExercise = state.setIndex >= ex.sets;
+  const isLastExercise = state.exIndex >= state.currentDay.exercises.length - 1;
+
+  if (isLastSetOfExercise && isLastExercise) {
+    finishWorkout();
+    return;
+  }
+
+  if (isLastSetOfExercise) {
+    state.exIndex++;
+    state.setIndex = 0;
+  }
+
+  saveProgress();
+  renderRest();
+}
+
+function renderRest() {
+  const restTime = state.currentDay.restTime || 90;
+  document.getElementById('workout-content').innerHTML = `
+    <div class="active-card rest">
+      <div class="progress-pill">RECOVERY</div>
+      <div class="ex-name">REST</div>
+      <div class="ex-target">Up next: ${state.currentDay.exercises[state.exIndex].name}</div>
+      <div class="timer-ring">
+        <svg viewBox="0 0 200 200">
+          <circle class="timer-bg" cx="100" cy="100" r="92"></circle>
+          <circle class="timer-fg" cx="100" cy="100" r="92"
+                  stroke-dasharray="578"
+                  stroke-dashoffset="0"
+                  id="timer-circle"></circle>
+        </svg>
+        <div class="timer-num" id="timer-num">${formatSeconds(restTime)}</div>
+      </div>
+      <div class="ctrl-row">
+        <button class="ctrl-btn primary" id="skip-rest">SKIP REST</button>
+      </div>
+      <div class="form-tip">
+        <div class="form-tip-label">USE THIS TIME</div>
+        <div class="form-tip-text">Sip water. Catch your breath. Mentally rehearse the next set — visualise the form before you do it.</div>
+      </div>
+    </div>
+  `;
+  document.getElementById('skip-rest').addEventListener('click', () => {
+    if (state.timerInterval) clearInterval(state.timerInterval);
+    renderActive();
+  });
+  startTimer(restTime, () => renderActive());
+}
+
+function startTimer(seconds, onDone) {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.timerRemaining = seconds;
+  const total = seconds;
+  const circle = document.getElementById('timer-circle');
+  const num = document.getElementById('timer-num');
+  const circumference = 2 * Math.PI * 92; // ~578
+
+  const update = () => {
+    if (num) num.textContent = formatSeconds(state.timerRemaining);
+    if (circle) {
+      const progress = state.timerRemaining / total;
+      circle.style.strokeDashoffset = (circumference * (1 - progress)).toString();
+    }
+  };
+  update();
+
+  state.timerInterval = setInterval(() => {
+    state.timerRemaining--;
+    update();
+    if (state.timerRemaining <= 0) {
+      clearInterval(state.timerInterval);
+      // gentle audio cue
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = 660;
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+        osc.start(); osc.stop(ctx.currentTime + 0.5);
+      } catch(e) {}
+      onDone();
+    }
+  }, 1000);
+}
+
+function formatSeconds(s) {
+  if (s >= 60) {
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${m}:${sec.toString().padStart(2, '0')}`;
+  }
+  return s;
+}
+
+function finishWorkout() {
+  // Save completion
+  const completed = JSON.parse(localStorage.getItem('mass-completed') || '{}');
+  const today = new Date().toISOString().slice(0, 10);
+  if (!completed[today]) completed[today] = [];
+  if (!completed[today].includes(state.currentDay.id)) {
+    completed[today].push(state.currentDay.id);
+  }
+  localStorage.setItem('mass-completed', JSON.stringify(completed));
+
+  // Wipe in-progress state for this day — it's done
+  clearProgress(state.currentDay.id);
+
+  document.getElementById('workout-content').innerHTML = `
+    <div class="done-state">
+      <div class="done-icon">⚡</div>
+      <h1 class="done-title">SESSION DONE</h1>
+      <p class="done-sub">Now eat. That's where the size comes from.</p>
+      <button class="start-btn" id="finish-btn" style="margin-top: 16px;">BACK TO HOME</button>
+    </div>
+  `;
+  document.getElementById('finish-btn').addEventListener('click', closeWorkout);
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+
+renderDayGrid();
+renderWeightHistory();
+</script>
+</body>
+</html>
